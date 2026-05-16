@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  search-service:
+    build: .
+    container_name: univalleshop-search-service
+    ports:
+      - "3005:3005"
+    environment:
+      - CATALOG_SERVICE_URL=http://univalleshop-catalog-service:3001
+    restart: on-failure
+
+volumes: {}
